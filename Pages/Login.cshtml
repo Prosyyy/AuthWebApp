@@ -1,0 +1,40 @@
+﻿@page
+@model AuthWebApp.Pages.LoginModel
+@{
+    ViewData["Title"] = "Авторизация";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <h1 class="text-center mb-4">@ViewData["Title"]</h1>
+
+        <form method="post">
+            <!-- Обратите внимание: method="post" -->
+            <div class="mb-3">
+                <label asp-for="Input.UsernameOrEmail" class="form-label"></label>
+                <input asp-for="Input.UsernameOrEmail" class="form-control" />
+                <span asp-validation-for="Input.UsernameOrEmail" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Password" class="form-label"></label>
+                <input asp-for="Input.Password" class="form-control" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary w-100">Войти</button>
+            </div>
+        </form>
+
+        <div class="text-center mt-3">
+            <p>Нет аккаунта? <a asp-page="/Register">Зарегистрируйтесь</a></p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
